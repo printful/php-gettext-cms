@@ -7,7 +7,6 @@ use Gettext\Extractors\ExtractorInterface;
 use Gettext\Extractors\ExtractorMultiInterface;
 use Gettext\Extractors\JsCode;
 use Gettext\Extractors\PhpCode;
-use Gettext\Extractors\VueJs;
 use Gettext\Translations;
 use Printful\GettextCms\Exceptions\GettextCmsException;
 use Printful\GettextCms\Exceptions\InvalidPathException;
@@ -25,7 +24,7 @@ class MessageExtractor
     const EXTRACTORS = [
         'js' => JsCode::class,
         'ts' => JsCode::class,
-        'vue' => VueJs::class,
+        'vue' => VueJsExtractor::class,
         'php' => PhpCode::class,
     ];
 

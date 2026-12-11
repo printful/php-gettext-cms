@@ -7,6 +7,8 @@
         "ext-json": "*",
         "ext-zip": "*",
         "ext-gettext": "*",
+        "ext-dom": "*",
+        "ext-libxml": "*",
         "gettext/gettext": "^4.8.12"
     },
     "require-dev": {
