@@ -141,6 +141,22 @@ class MessageExtractionTest extends TestCase
         self::assertCount(2, $domainsFound, 'Two domains are found in total');
     }
 
+    public function testExtractVueAttributeBindings()
+    {
+        $allTranslations = $this->scanner->extract(
+            [
+                new ScanItem($this->getDummyFile('attribute-bindings.vue', 'vue')),
+            ]
+        );
+
+        $translations = array_pop($allTranslations);
+
+        self::assertNotFalse($translations->find('', 'Bound attribute message'), 'Bound attribute message was found');
+        self::assertNotFalse($translations->find('', 'Directive message'), 'Directive message was found');
+        self::assertNotFalse($translations->find('', 'Template message'), 'Template message was found');
+        self::assertCount(3, $translations, 'Only the three template messages were found');
+    }
+
     private function setDefaultDomain(string $domain)
     {
         $this->mockConfig->shouldReceive('getDefaultDomain')->andReturn($domain)->byDefault();
